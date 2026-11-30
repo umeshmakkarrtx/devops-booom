@@ -1,0 +1,46 @@
+### Workflow ###
+# Name of the workflow
+name: CICD
+
+# Trigger
+on:
+  push:
+    branches:
+      - main
+
+### Jobs ###
+jobs:
+
+  # Code Job
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code checkout
+        uses: actions/checkout@v7
+
+      - name: Code checkout message
+        run: echo "Code checkout done"
+
+  # Build Job
+  build:
+    runs-on: ubuntu-latest
+    needs: code
+    steps:
+      - name: Build
+        run: echo "Build completed"
+
+  # Test Job
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Test
+        run: echo "Testing completed"
+
+  # Deploy Job
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Deploy
+        run: echo "Deployment completed"
