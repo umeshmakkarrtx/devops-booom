@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Code checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Code checkout message
         run: echo "Code checkout done"
@@ -40,6 +40,17 @@ jobs:
   # Deploy Job
   deploy:
     runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Deploy
+        run: echo "Deployment completed"
+
+
+
+
+
+
+    
     needs: test
     steps:
       - name: Deploy
