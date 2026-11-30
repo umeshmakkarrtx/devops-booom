@@ -44,14 +44,7 @@ jobs:
     steps:
       - name: Deploy
         run: echo "Deployment completed"
-
-
-
-
-
-
-    
-    needs: test
-    steps:
+      - name: Deploy
+        run: echo "Deployment completed"
       - name: Deploy
         run: echo "Deployment completed"
